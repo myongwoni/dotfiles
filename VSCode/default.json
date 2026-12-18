@@ -1,0 +1,276 @@
+{
+  // =========================================================================
+  // 1. Application Settings (VS Code 앱 전역 자동 적용)
+  // =========================================================================
+  "window.newWindowProfile": "Default",
+  "window.restoreWindows": "none",
+  "telemetry.telemetryLevel": "off",
+  "projectManager.sortList": "Recent", // Application Scope: 최근 사용 프로젝트 우선
+  "security.allowedUNCHosts": [
+    "wsl.localhost"
+  ],
+
+  // 기기(모니터/OS)별 차이를 유지하기 위해 Settings Sync에서 제외
+  "settingsSync.ignoredSettings": [
+    "editor.fontSize",
+    "terminal.integrated.fontSize",
+    "terminal.integrated.defaultProfile.windows",
+    "terminal.integrated.defaultProfile.osx"
+  ],
+  "settingsSync.ignoredExtensions": [
+    "ms-vscode-remote.remote-wsl",
+    "anthropic.claude-code"
+  ],
+
+  // =========================================================================
+  // 2. 모든 프로필 공통 적용 목록 (Apply to All Profiles)
+  // - 테마, 자동 저장, Rulers, Exclude 객체는 프로필별 관리
+  // - 공유 키의 언어별 값도 공유될 수 있음: Markdown 끝 공백, BAT 개행 예외
+  // =========================================================================
+  "workbench.settings.applyToAllProfiles": [
+    "files.simpleDialog.enable",
+    "workbench.iconTheme",
+    "workbench.editor.enablePreview",
+    "workbench.editor.highlightModifiedTabs",
+    "workbench.editor.labelFormat",
+    "workbench.editor.limit.enabled",
+    "workbench.editor.limit.value",
+    "workbench.editor.wrapTabs",
+    "workbench.list.smoothScrolling",
+    "workbench.startupEditor",
+    "workbench.tips.enabled",
+    "workbench.tree.indent",
+    "workbench.tree.renderIndentGuides",
+    "window.density.layout",
+    "window.title",
+    "editor.fontFamily",
+    "editor.fontLigatures",
+    "editor.fontSize",
+    "editor.lineHeight",
+    "editor.cursorBlinking",
+    "editor.cursorSmoothCaretAnimation",
+    "editor.cursorWidth",
+    "editor.smoothScrolling",
+    "editor.mouseWheelZoom",
+    "editor.padding.top",
+    "editor.padding.bottom",
+    "editor.minimap.enabled",
+    "editor.scrollBeyondLastLine",
+    "editor.guides.bracketPairs",
+    "editor.linkedEditing",
+    "editor.renderLineHighlight",
+    "editor.renderWhitespace",
+    "editor.unicodeHighlight.allowedLocales",
+    "files.eol",
+    "files.trimTrailingWhitespace",
+    "files.insertFinalNewline",
+    "files.trimFinalNewlines",
+    "files.readonlyInclude",
+    "explorer.compactFolders",
+    "explorer.fileNesting.enabled",
+    "explorer.fileNesting.expand",
+    "workbench.localHistory.maxFileSize",
+    "terminal.integrated.cursorBlinking",
+    "terminal.integrated.cursorStyle",
+    "terminal.integrated.fontFamily",
+    "terminal.integrated.fontSize",
+    "terminal.integrated.lineHeight",
+    "terminal.integrated.scrollback",
+    "terminal.integrated.smoothScrolling",
+    "terminal.integrated.stickyScroll.enabled",
+    "terminal.integrated.suggest.enabled",
+    "terminal.integrated.defaultProfile.linux",
+    "git.autofetch",
+    "git.blame.editorDecoration.enabled",
+    "git.blame.statusBarItem.enabled",
+    "git.openRepositoryInParentFolders",
+    "git.pruneOnFetch",
+    "scm.graph.pageSize",
+    "diffEditor.codeLens",
+    "chat.disableAIFeatures",
+    "antigravity.autoAcceptOnChat",
+    "chatgpt.openOnStartup",
+    "chatgpt.localeOverride",
+    "chatgpt.commentCodeLensEnabled",
+    "cSpell.diagnosticLevel",
+    "errorLens.enabledDiagnosticLevels",
+    "errorLens.excludeBySource",
+    "errorLens.messageMaxChars",
+    "material-icon-theme.activeIconPack",
+    "material-icon-theme.folders.color",
+    "markdown.extension.toc.updateOnSave",
+    "markdown.extension.tableFormatter.enabled",
+    "markdown.validate.enabled",
+    "markdown.updateLinksOnFileMove.enabled",
+    "todo-tree.general.tags",
+    "todo-tree.filtering.useBuiltInExcludes"
+  ],
+
+  // =========================================================================
+  // 3. 공통 UI & 레이아웃 (모든 프로필 공유)
+  // =========================================================================
+  "files.simpleDialog.enable": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.labelFormat": "short",
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 10,
+  "workbench.editor.wrapTabs": true,
+  "workbench.list.smoothScrolling": true,
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.tree.indent": 16,
+  "workbench.tree.renderIndentGuides": "always",
+  "window.density.layout": "compact",
+  "window.title": "${dirty}${activeEditorShort}${separator}${rootName}${separator}${profileName}",
+
+  // =========================================================================
+  // 4. 공통 에디터 UX & 가독성 (모든 프로필 공유)
+  // =========================================================================
+  "editor.fontFamily": "'D2Coding ligature', Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14, // settingsSync.ignoredSettings 대상이므로 명시 유지
+  "editor.lineHeight": 1.6,
+  "editor.cursorBlinking": "phase",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.cursorWidth": 2,
+  "editor.smoothScrolling": true,
+  "editor.mouseWheelZoom": true,
+  "editor.padding.top": 12,
+  "editor.padding.bottom": 12,
+  "editor.minimap.enabled": false,
+  "editor.scrollBeyondLastLine": false,
+  "editor.guides.bracketPairs": "active",
+  "editor.linkedEditing": true,
+  "editor.renderLineHighlight": "all",
+  "editor.renderWhitespace": "boundary",
+  // 기본 유니코드 보안 검사 유지, 한국어 로캘 문자 허용
+  "editor.unicodeHighlight.allowedLocales": {
+    "_os": true,
+    "_vscode": true,
+    "ko": true
+  },
+
+  // =========================================================================
+  // 5. 공통 파일 위생 & 탐색기 (모든 프로필 공유)
+  // =========================================================================
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.readonlyInclude": {
+    "**/package-lock.json": true,
+    "**/yarn.lock": true,
+    "**/pnpm-lock.yaml": true,
+    "**/uv.lock": true
+  },
+  "explorer.compactFolders": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "workbench.localHistory.maxFileSize": 1024, // 기본값 256KB → 1MB 상향
+
+  // =========================================================================
+  // 6. 공통 내장 터미널 (모든 프로필 공유)
+  // =========================================================================
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.fontFamily": "'D2Coding ligature', Consolas, monospace",
+  "terminal.integrated.fontSize": 13,
+  "terminal.integrated.lineHeight": 1.3,
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.smoothScrolling": true,
+  "terminal.integrated.stickyScroll.enabled": true,
+  "terminal.integrated.suggest.enabled": true,
+  "terminal.integrated.defaultProfile.linux": "bash",
+
+  // =========================================================================
+  // 7. 공통 Git, Diff & AI 차단 (모든 프로필 공유)
+  // =========================================================================
+  "git.autofetch": true,
+  "git.blame.editorDecoration.enabled": true,
+  "git.blame.statusBarItem.enabled": true,
+  "git.openRepositoryInParentFolders": "never",
+  "git.pruneOnFetch": true,
+  "scm.graph.pageSize": 100,
+  "chat.disableAIFeatures": true,
+  "diffEditor.codeLens": true,
+
+  // =========================================================================
+  // 8. 공통 확장 프로그램 미세 튜닝 (모든 프로필 공유)
+  // =========================================================================
+  "antigravity.autoAcceptOnChat": false,
+  // Codex (openai.chatgpt): 시작 시 사이드바 열기, UI 한국어 고정, TODO 위 CodeLens 비활성화
+  "chatgpt.openOnStartup": true,
+  "chatgpt.localeOverride": "ko",
+  "chatgpt.commentCodeLensEnabled": false,
+  "cSpell.diagnosticLevel": "Information",
+  "errorLens.enabledDiagnosticLevels": [
+    "error",
+    "warning"
+  ],
+  "errorLens.excludeBySource": [
+    "cSpell"
+  ],
+  "errorLens.messageMaxChars": 120,
+  "material-icon-theme.activeIconPack": "none",
+  "material-icon-theme.folders.color": "#64748b",
+  // Markdown All in One (모든 프로필 공유): 목차 자동 갱신 및 표 포매터 비활성화
+  "markdown.extension.toc.updateOnSave": false,
+  "markdown.extension.tableFormatter.enabled": false,
+  "markdown.validate.enabled": true,
+  "markdown.updateLinksOnFileMove.enabled": "prompt",
+  // Todo Tree는 Python, C/C++, Web 등 확장이 설치된 프로필에서 사용
+  "todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "BUG",
+    "HACK",
+    "NOTE"
+  ],
+  // 프로필/Workspace의 검색 제외 정책을 Todo Tree에도 적용
+  "todo-tree.filtering.useBuiltInExcludes": "search excludes",
+
+  // =========================================================================
+  // 9. default 프로필 전용 (문서 · Obsidian · Docker/YAML 통합)
+  // =========================================================================
+  "workbench.colorTheme": "Night Owl",
+  "files.autoSave": "onFocusChange",
+
+  // Markdown & Obsidian (언어 블록은 스코프 충돌 방지를 위해 각 개발 프로필에도 동일하게 배치)
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": false,
+    "files.trimTrailingWhitespace": false
+  },
+
+  // Docker & YAML (docker 프로필 통합)
+  "[yaml][dockercompose]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.wordWrap": "off",
+    "editor.formatOnSave": false
+  },
+  "[dockerfile]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.wordWrap": "off",
+    "editor.formatOnSave": false
+  },
+
+  // Windows 배치 파일 개행 기본값 예외 (files.eol 공유 키이므로 다른 프로필에도 적용)
+  "[bat]": {
+    "files.eol": "\r\n"
+  },
+
+  // default 프로필 전용 검색·파일 감시 제외 (Obsidian 내부 메타데이터)
+  "search.exclude": {
+    "**/.obsidian/**": true,
+    "**/.code-search/**": true
+  },
+  "files.watcherExclude": {
+    "**/.obsidian/**": true
+  }
+}

@@ -1,0 +1,89 @@
+{
+  // =========================================================================
+  // 1. Theme, Save Policy & Rulers (프로필 전용)
+  // - UI, 폰트, 터미널, Git, 파일 위생(LF/끝 공백)은 Default의 공통 적용 목록으로 공유
+  // =========================================================================
+  "workbench.colorTheme": "Night Owl",
+  "files.autoSave": "onFocusChange", // 포커스 이동 시 자동 저장
+  // 참고선이며 실제 포매팅 줄 길이는 프로젝트 설정으로 관리
+  "editor.rulers": [
+    80,
+    120
+  ],
+
+  // =========================================================================
+  // 2. C / C++ Language Formatting (멀티 언어 그룹화)
+  // =========================================================================
+  "[c][cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+
+  // Markdown (Default와 동일: 줄 바꿈, 끝 공백 보호, 자동 포매팅 비활성화)
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": false,
+    "files.trimTrailingWhitespace": false
+  },
+
+  // =========================================================================
+  // 3. Microsoft C/C++ IntelliSense & Formatting Engine
+  // - C_Cpp.formatting: 기본값(default), 프로젝트 설정에 따른 엔진 선택
+  // - 기존 vcFormat 전용 프로젝트는 Workspace에 명시
+  // - C_Cpp.errorSquiggles: 기본값(enabledIfIncludesResolve), 헤더 해결 후 본문 진단
+  // - 컴파일러, include 경로, 언어 표준은 프로젝트별 설정에서 관리
+  // =========================================================================
+
+  // =========================================================================
+  // 4. Doxygen Documentation Generator
+  // - 자동 주석 생성은 Doxygen Documentation Generator의 /** + Enter 사용
+  // - C/C++ 확장의 입력 시 자동 생성만 비활성화 (IntelliSense 및 수동 기능 유지)
+  // =========================================================================
+  "C_Cpp.doxygen.generateOnType": false,
+  // 반환 타입은 선언부에서 확인하고 주석에는 반환 의미를 작성
+  "doxdocgen.generic.includeTypeAtReturn": false,
+  // 함수명 기반 자동 영문 설명 대신 실제 의미를 직접 작성
+  "doxdocgen.generic.generateSmartText": false,
+
+  // =========================================================================
+  // 5. CMake Tools (프로필 전용)
+  // - 폴더 열기 및 CMake 파일 편집 시 자동 configure 방지
+  // - 최초 구성 또는 빌드 설정 변경 후 CMake: Configure를 명시적으로 실행
+  // - 자동 구성이 필요한 프로젝트는 Workspace에서 true로 재정의
+  // =========================================================================
+  "cmake.configureOnOpen": false,
+  "cmake.configureOnEdit": false,
+
+  // =========================================================================
+  // 6. Search & File Watcher Exclusions (Visual Studio · CMake · Clang 산출물)
+  // - Debug/Release/x64/Win32는 실제 산출물 경로인 경우 Workspace에서 제외
+  // - 생성 헤더 등 변경 감지가 필요한 경로는 Workspace에서 감시 제외 해제
+  // =========================================================================
+  "search.exclude": {
+    "**/build/**": true,
+    "**/out/**": true,
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "**/.vs/**": true,
+    "**/ipch/**": true,
+    "**/CMakeFiles/**": true,
+    "**/CMakeCache.txt": true,
+    "**/.cmake/**": true,
+    "**/.cache/**": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/out/**": true,
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "**/.vs/**": true,
+    "**/ipch/**": true,
+    "**/CMakeFiles/**": true,
+    "**/.cmake/**": true,
+    "**/.cache/**": true
+  }
+}
