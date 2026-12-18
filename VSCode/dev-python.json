@@ -1,0 +1,89 @@
+{
+  // =========================================================================
+  // 1. Theme & Save Policy (프로필 전용)
+  // - UI, 폰트, 터미널, Git, 파일 위생은 Default의 공통 적용 목록으로 공유
+  // =========================================================================
+  "workbench.colorTheme": "Winter is Coming (Dark Blue)",
+  "files.autoSave": "onFocusChange", // 편집기 포커스 이동 시 자동 저장
+
+  // =========================================================================
+  // 2. Python Language & Ruff Formatting
+  // =========================================================================
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true, // 수동 저장 및 포커스 이동 자동 저장 시 포매팅
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    // 88: Ruff 기본 줄 길이 참고선, 120: 긴 줄 참고선 (실제 제한은 프로젝트 설정)
+    "editor.rulers": [
+      88,
+      120
+    ],
+    // 린트 수정과 import 정리는 명시적 저장에서만 실행
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  // 프로젝트의 pyproject.toml / ruff.toml / .ruff.toml 설정을 에디터 설정보다 우선 적용
+  "ruff.configurationPreference": "filesystemFirst",
+
+  // =========================================================================
+  // 3. Pylance (Language Server & Analysis)
+  // - 인터프리터는 자동 탐색 및 Python: Select Interpreter로 프로젝트별 선택
+  // - python.defaultInterpreterPath는 전역에서 강제하지 않음
+  // =========================================================================
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+
+  // =========================================================================
+  // 4. autoDocstring (타입 힌트와 Docstring 타입 정보 중복 방지)
+  // =========================================================================
+  "autoDocstring.docstringFormat": "google-notypes",
+
+  // =========================================================================
+  // 5. Even Better TOML (pyproject.toml / ruff.toml 등)
+  // =========================================================================
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml",
+    "editor.formatOnSave": true
+  },
+
+  // Markdown (Default와 동일: 줄 바꿈, 끝 공백 보호, 자동 포매팅 비활성화)
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": false,
+    "files.trimTrailingWhitespace": false
+  },
+
+  // =========================================================================
+  // 6. Search & File Watcher Exclusions (Python 캐시 · 가상환경 · 패키지 메타데이터)
+  // =========================================================================
+  // 검색 결과에서 제외 (Explorer 숨김이나 Pylance 분석 제외와는 별개)
+  "search.exclude": {
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.tox/**": true,
+    "**/.ipynb_checkpoints/**": true,
+    "**/*.egg-info/**": true
+  },
+  // VS Code 파일 감시 제외 (도구별 자체 감시는 별개)
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.tox/**": true,
+    "**/.ipynb_checkpoints/**": true,
+    "**/*.egg-info/**": true
+  }
+}
